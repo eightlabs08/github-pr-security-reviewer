@@ -1,0 +1,15 @@
+diff --git a/src/auth/authentication.ts b/src/auth/authentication.ts
+index 1234567..abcdefg 100644
+--- a/src/auth/authentication.ts
++++ b/src/auth/authentication.ts
+@@ -1,5 +1,20 @@
+ import { db } from '../database';
+ import { hashPassword } from './crypto';
+
++// Large authentication refactor with many changes
++export async function login(username: string, password: string) {
++  const user = await db.query('SELECT * FROM users WHERE username = $1', [username]);
++  if (!user.rows[0]) return null;
++  const valid = await hashPassword.compare(password, user.rows[0].password_hash);
++  return valid ? user.rows[0] : null;
++}

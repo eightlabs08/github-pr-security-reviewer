@@ -1,0 +1,20 @@
+diff --git a/src/api/admin.ts b/src/api/admin.ts
+index 1234567..abcdefg 100644
+--- a/src/api/admin.ts
++++ b/src/api/admin.ts
+@@ -1,12 +1,14 @@
+ import { Router } from 'express';
+ import { db } from '../database';
+
+ const router = Router();
+
++// Vulnerable: no authentication or authorization check on admin endpoint
++router.delete('/users/:id', async (req, res) => {
++  await db.query('DELETE FROM users WHERE id = $1', [req.params.id]);
++  res.json({ deleted: req.params.id });
++});
++
+ router.get('/users', requireAdmin, async (req, res) => {
+   const users = await db.query('SELECT * FROM users');
+   res.json(users.rows);
+ });

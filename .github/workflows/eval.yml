@@ -1,0 +1,38 @@
+name: Eval — Quality Regression
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'  # Monday 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  eval:
+    name: eval
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+
+      - uses: actions/setup-node@39370e3970a6d050c480ffad4ff0ed4d3fdee5af  # v4.1.0
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Run eval tests (requires ANTHROPIC_API_KEY)
+        if: ${{ env.ANTHROPIC_API_KEY != '' }}
+        run: npm test -- --testPathPattern=e2e
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+
+      - name: Skip eval (no API key available)
+        if: ${{ env.ANTHROPIC_API_KEY == '' }}
+        run: echo "[eval] Skipping live eval — ANTHROPIC_API_KEY not configured"
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

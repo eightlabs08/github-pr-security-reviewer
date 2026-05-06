@@ -1,0 +1,38 @@
+name: 'Security Review'
+description: 'Automatically reviews PR diffs for security vulnerabilities using Claude and posts findings as PR comments within 60 seconds.'
+author: 'theaihow'
+
+branding:
+  icon: 'shield'
+  color: 'red'
+
+inputs:
+  anthropic_api_key:
+    description: 'Anthropic API key for Claude access. Must be stored as a GitHub Actions secret.'
+    required: true
+  severity_threshold:
+    description: 'Minimum severity level to report. One of: CRITICAL, HIGH, MEDIUM, LOW. Findings below this threshold are suppressed.'
+    required: false
+    default: 'HIGH'
+  max_tokens_per_review:
+    description: 'Maximum number of tokens to send to Claude per review. Diffs exceeding this limit are truncated by security relevance.'
+    required: false
+    default: '50000'
+  fail_on_findings:
+    description: 'If true, the workflow job exits non-zero when findings are found at or above the severity threshold. Default false (fail-open).'
+    required: false
+    default: 'false'
+
+outputs:
+  findings_count:
+    description: 'Number of findings at or above the severity threshold found in this review.'
+  review_status:
+    description: 'Outcome of the review: reviewed, skipped, or errored.'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
+
+# Permissions required by this action (declare in consumer workflow):
+#   pull-requests: write   — to post the findings comment
+#   contents: read         — to fetch the diff

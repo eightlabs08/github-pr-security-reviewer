@@ -1,0 +1,5 @@
+{
+  "securityRelevant": false,
+  "confidence": "high",
+  "reason": "The diff only modifies documentation and README files with no security-sensitive code changes."
+}

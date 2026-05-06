@@ -1,0 +1,5 @@
+{
+  "securityRelevant": true,
+  "confidence": "high",
+  "reason": "The diff modifies authentication and database query logic, which are security-sensitive areas."
+}

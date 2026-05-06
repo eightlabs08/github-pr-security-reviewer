@@ -1,0 +1,27 @@
+node_modules/
+coverage/
+*.js.map
+*.d.ts
+*.d.ts.map
+
+# Keep dist/ committed — required for GitHub Actions to run without npm install
+# dist/   <-- intentionally NOT ignored
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Env
+.env
+.env.local
+
+# AI workflow / planning artifacts (not part of the published action)
+.claude/
+_bmad/
+_bmad-output/
